@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookHive</title>
+
+    <!-- Internal CSS -->
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            scroll-behavior:smooth;
+        }
+
+        body{
+            font-family: Arial, sans-serif;
+            background:#f8f5f2;
+            color:#333;
+        }
+
+        /* HEADER */
+
+        header{
+            background: rgba(0,0,0,0.8);
+            padding:20px 8%;
+            position:sticky;
+            top:0;
+            z-index:1000;
+        }
+
+        nav ul{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            gap:40px;
+            list-style:none;
+        }
+
+        nav a{
+            text-decoration:none;
+            color:white;
+            font-size:18px;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        nav a:hover{
+            color:#d4a373;
+        }
+
+        /* HERO SECTION */
+
+        #Aboutbookhive{
+            min-height:100vh;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            padding:60px 8%;
+            background:
+            linear-gradient(rgba(0,0,0,0.5),
+            rgba(0,0,0,0.5)),
+            url('https://images.pexels.com/photos/20092855/pexels-photo-20092855.jpeg');
+            background-size:cover;
+            background-position:center;
+            color:white;
+        }
+        /* Welcome To BookHive */
+        #Aboutbookhive h2{
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 100px;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-transform: capitalize;
+        }
+
+        /* Featured Books & Browse By Category */
+        section h2{
+            font-family: 'Pacifico', serif;
+            text-align: center;
+            font-size: 90px;
+            margin-bottom: 50px;
+            color: rgb(184, 147, 66);
+            letter-spacing: 1.5px;
+        }
+        #Aboutbookhive p{
+            max-width:700px;
+            line-height:1.8;
+            font-size:18px;
+            margin-bottom:30px;
+        }
+
+        video{
+            width:100%;
+            max-width:700px;
+            border-radius:20px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        /* SECTION COMMON */
+
+        section{
+            padding:80px 8%;
+        }
+        /* MENU */
+
+        #hive{
+            background:#fff;
+        }
+
+        #hive{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:30px;
+        }
+
+        #hive h2{
+            grid-column:1/-1;
+        }
+
+        #hive div{
+            background:#fdfdfd;
+            padding:20px;
+            border-radius:20px;
+            text-align:center;
+            transition:0.4s;
+            box-shadow:0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        #hive div:hover{
+            transform:translateY(-10px);
+        }
+
+        #hive img{
+            width:110%;
+            height:450px;
+            object-fit:cover;
+            border-radius:15px;
+        }
+
+        #hive h5{
+            font-size:24px;
+            margin:20px 0 10px;
+            color:#6f4e37;
+        }
+
+        #hive p{
+            margin-bottom:20px;
+            line-height:1.6;
+        }
+
+        button{
+            padding:12px 25px;
+            border:none;
+            background:#6f4e37;
+            color:white;
+            border-radius:30px;
+            font-size:16px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:#d4a373;
+            transform:scale(1.05);
+        }
+
+        /* REVIEW */
+
+        #Review{
+            background:#f1ece7;
+        }
+
+        #Review{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:25px;
+        }
+
+        #Review h2{
+            grid-column:1/-1;
+        }
+
+        #Review div{
+            background:white;
+            padding:30px;
+            border-radius:20px;
+            text-align:center;
+            box-shadow:0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        #Review h4{
+            font-size:24px;
+            margin-bottom:10px;
+            color:#6f4e37;
+        }
+
+        /* CONTACT */
+
+        #Contact{
+            text-align:center;
+            background:#fff;
+        }
+
+        #Contact p{
+            font-size:18px;
+            margin:15px 0;
+        }
+
+        /* FOOTER */
+
+        footer{
+            background:#222;
+            color:white;
+            text-align:center;
+            padding:20px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:768px){
+
+            nav ul{
+                gap:20px;
+                flex-wrap:wrap;
+            }
+
+            #Aboutbookhive h2{
+                font-size:38px;
+            }
+
+            section h2{
+                font-size:32px;
+            }
+
+            video{
+                height:auto;
+            }
+        }
+
+        .footer {
+        background-color: #193822;
+        color: white;
+        padding: 50px 80px 20px;
+        font-family: Arial, sans-serif;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-section h3,
+        .logo {
+            color: #f5c28b;
+            margin-bottom: 20px;
+        }
+
+        .footer-section p {
+            line-height: 1.8;
+            color: #e0e0e0;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 15px;
+        }
+
+        .footer-section a {
+            text-decoration: none;
+            color: #e0e0e0;
+            transition: 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #f5c28b;
+        }
+
+        hr {
+            margin: 30px 0 20px;
+            border: 0;
+            border-top: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            color: #ddd;
+            font-size: 16px;
+        }
+        .browse-btn {
+            display: inline-block;
+            background-color: #f4a261;
+            color: #4a2c1f;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: bold;
+            padding: 20px 50px;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .browse-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+        .book-card {
+            position: relative;
+            width: 250px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: green;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .price {
+            margin: 10px 0;
+        }
+
+        .new-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .old-price {
+            margin-left: 8px;
+            color: gray;
+            text-decoration: line-through;
+        }
+
+        nav ul li a {
+            font-family: 'Pacifico', serif;
+            font-size: 27px;   /* Increase size */
+            font-weight: bold;
+            color: rgb(167, 146, 74);
+            text-decoration: none;
+        }
+</style>
+</head>
+
+<body>
+<main>
+
+
+        <section id="Aboutbookhive">
+
+            <h2>📚 Welcome To BookHive!!</h2>
+
+            <p>
+                Your ultimate destination for discovering amazing books across every genre. Whether you're searching for bestselling novels, hidden gems, or your next favorite read, BookHive helps you explore the world of literature with ease.
+            </p>
+
+    
+        <nav>
+            <ul>
+                <li><a href="home.html"><b><h3>Home</h3></b></a></li>
+                <li><a href="books.html"><b><h3>Books</h3></b></a></li>
+                <li><a href="about.html"><b><h3>About</h3></b></a></li>
+                <li><a href="contact.html"><b><h3>Contact</h3></b></a></li>
+                <li><a href="cart.html"><b><h3>Cart</h3></b></a></li>
+                <li><a href="login.html"><b><h3>login</h3></b></a></li>
+            </ul>
+        </nav>
+    <br>
+
+     <div class="hero">
+            <a href="books.html" class="browse-btn">
+                📚 Browse Books
+            </a>
+            </div>
+
+        </section>
+
+
+        <section id="hive">
+
+            <h2>Featured Books</h2>
+
+            <div class="book-card">
+                <span class="discount-badge">30% OFF</span>
+
+                <img src="https://cdn2.penguin.com.au/covers/original/9781784870799.jpg">
+
+                <h5>To Kill a Mockingbird</h5>
+
+                <p>A powerful story of courage, justice, and unforgettable life lessons.</p>
+
+                <div class="price">
+                    <span class="new-price">₹349</span>
+                    <span class="old-price">₹499</span>
+                </div>
+
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="book-card">
+                <span class="discount-badge">20% OFF</span>
+
+                <img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1618569644i/57753973.jpg">
+
+                <h5>1984</h5>
+
+                <p>Dystopian world where surveillance controls truth, freedom, and thought.</p>
+                <div class="price">
+                    <span class="new-price">₹249</span>
+                    <span class="old-price">₹399</span>
+                </div>
+
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="book-card">
+                <span class="discount-badge">47% OFF</span>
+                <a href="thealchemist.html"><img src="https://1.bp.blogspot.com/-NhWO3871_aI/XV0EV-X8oWI/AAAAAAAAANs/a4-Y70skbT0TgZVEpPBmSo0W0f3PWWfxgCLcBGAs/s1600/The%2BAlchemist%2BBook%2BCover.jpg">
+                </a>
+                <h5>The Alchemist</h5>
+
+                <p>Shepherd follows dreams, discovering purpose, destiny, and happiness.</p>
+                <div class="price">
+                    <span class="new-price">₹499</span>
+                    <span class="old-price">₹699</span>
+                </div>
+
+                <button>Add to Cart</button>
+            </div>
+
+             <div class="book-card">
+                <span class="discount-badge">26% OFF</span>
+                <img src="https://m.media-amazon.com/images/I/71CvWDPcVEL._SL1500_.jpg">
+
+                <h5>Pride and Prejudice</h5>
+
+                <p>Love overcomes pride, prejudice, and social expectations beautifully.</p>
+                <div class="price">
+                    <span class="new-price">₹379</span>
+                    <span class="old-price">₹499</span>
+                </div>
+
+                <button>Add to Cart</button>
+            </div>
+        
+             <div class="book-card">
+                <span class="discount-badge">41% OFF</span>
+                <img src="https://tse2.mm.bing.net/th/id/OIP.L49sTSBBIro-tBXV6jlZOQHaJt?rs=1&pid=ImgDetMain&o=7&rm=3">
+
+                <h5>The Great Gatsby</h5>
+
+                <p>Luxury, secrets, and a love story doomed by obsession.</p>
+                <div class="price">
+                    <span class="new-price">₹449</span>
+                    <span class="old-price">₹599</span>
+                </div>
+
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="book-card">
+                <span class="discount-badge">48% OFF</span>
+                <img src="https://www.pluggedin.com/wp-content/uploads/2020/01/anne-frank-diary-of-a-young-girl-cover-image-1264x2048.jpeg">
+
+                <h5>The Diary of a Young Girl</h5>
+
+                <p>A young girl's hope shines through history's darkest days.</p>
+                <div class="price">
+                    <span class="new-price">₹249</span>
+                    <span class="old-price">₹499</span>
+                </div>
+
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="book-card">
+                <span class="discount-badge">42% OFF</span>
+                <img src="https://m.media-amazon.com/images/I/81ROb+GiBdL.jpg">
+
+                <h5>Long Walk to Freedom</h5>
+
+                <p>An inspiring fight for freedom that changed a nation.</p>
+                <div class="price">
+                    <span class="new-price">₹266</span>
+                    <span class="old-price">₹385</span>
+                </div>
+
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="book-card">
+                <span class="discount-badge">24% OFF</span>
+
+                <a href="wingsoffire.html">
+                    <img src="https://th.bing.com/th/id/R.47110bb602899ae265e7dd733c2a8814?rik=NVwS3CwBDUaU5Q&riu=http%3a%2f%2fthebooklane.com%2fcdn%2fshop%2ffiles%2fap.jpg%3fv%3d1751606058&ehk=X03MjO1cG7Ab9fFE5ZmofuuXqMY1HB%2bf9feowcXV3rc%3d&risl=&pid=ImgRaw&r=0"
+                    alt="Wings of Fire">
+                </a>
+
+                <h5>
+                    Wings of Fire
+                </h5>
+
+                <p>From humble beginnings to becoming India's Missile Man.</p>
+
+                <div class="price">
+                    <span class="new-price">₹249</span>
+                    <span class="old-price">₹349</span>
+                </div>
+
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="book-card">
+                <span class="discount-badge">27% OFF</span>
+                <img src="https://tse4.mm.bing.net/th/id/OIP.6mrUHSdUq7f7MFBXvVFsxgHaLJ?rs=1&pid=ImgDetMain&o=7&rm=3">
+
+                <h5>Steve Jobs</h5>
+
+                <p>The genius who revolutionized technology and modern life.</p>
+                <div class="price">
+                    <span class="new-price">₹229</span>
+                    <span class="old-price">₹339</span>
+                </div>
+
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="book-card">
+                <span class="discount-badge">10% OFF</span>
+                <img src="https://cdn2.penguin.com.au/covers/original/9780241334140.jpg">
+
+                <h5>Becoming</h5>
+
+                <p>A heartfelt journey of ambition, resilience, and self-discovery..</p>
+                <div class="price">
+                    <span class="new-price">₹355</span>
+                    <span class="old-price">₹499</span>
+                </div>
+
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="book-card">
+                <span class="discount-badge">21% OFF</span>
+                <a href="atomic.html"><img src="https://booklounge.lk/wp-content/uploads/2025/03/81F90H7hnML._SL1500_-768x1176.jpg"></a>
+
+                <h5>Atomic Habits</h5>
+
+                <p>Small habits create remarkable improvements and lasting personal growth..</p>
+                <div class="price">
+                    <span class="new-price">₹242</span>
+                    <span class="old-price">₹321</span>
+                </div>
+
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="book-card">
+                <span class="discount-badge">44% OFF</span>
+                <img src="https://th.bing.com/th/id/R.b8cc58c62e0f537fb9cb3d85903d6dc5?rik=ZnOojG548TJEHA&riu=http%3a%2f%2fthebookshopccs.com%2fcdn%2fshop%2fproducts%2f9_87cb332a-ec36-4874-a956-7881844ed79e.png%3fv%3d1677716830%26width%3d2048&ehk=%2bQKgK3F2BkJQVWZ%2fpkxCe8lTJ5d73fvyW4iyTbW1odk%3d&risl=&pid=ImgRaw&r=0">
+
+                <h5>The Power of Now</h5>
+
+                <p>Discover peace by embracing the magic of the present.</p>
+                <div class="price">
+                    <span class="new-price">₹345</span>
+                    <span class="old-price">₹599</span>
+                </div>
+
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="book-card">
+                <span class="discount-badge">33% OFF</span>
+                <img src="https://www.mystore.in/s/62ea2c599d1398fa16dbae0a/g/6931bed0dedd2ab90b2dd67e/think-grow-rich.jpg">
+
+                <h5>Think and Grow Rich</h5>
+
+                <p>Unlock the mindset behind extraordinary success and wealth.</p>
+                <div class="price">
+                    <span class="new-price">₹289</span>
+                    <span class="old-price">₹459</span>
+                </div>
+
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="book-card">
+                <span class="discount-badge">40% OFF</span>
+                <img src="https://tse1.mm.bing.net/th/id/OIP.OcLzDeOoJPqhrmgnHqoIlgHaL5?rs=1&pid=ImgDetMain&o=7&rm=3">
+
+                <h5>How to Win Friends and Influence People</h5>
+
+                <p>Build relationships through empathy, communication, and genuine respect.</p>
+                <div class="price">
+                    <span class="new-price">₹277</span>
+                    <span class="old-price">₹499</span>
+                </div>
+
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="book-card">
+                <span class="discount-badge">15% OFF</span>
+                <img src="https://m.media-amazon.com/images/I/71bv3XdE90L._SY342_.jpg">
+
+                <h5>The 7 Habits of Highly Effective People</h5>
+
+                <p>Timeless principles for effectiveness, leadership, and personal development.</p>
+                <div class="price">
+                    <span class="new-price">₹239</span>
+                    <span class="old-price">₹379</span>
+                </div>
+
+                <button>Add to Cart</button>
+            </div>
+
+             <div class="book-card">
+                <span class="discount-badge">35% OFF</span>
+                <img src="https://labora.co/wp-content/uploads/2018/11/AC5E5596-0FED-4DF8-BA59-B1BCB1DF6D11Img100-227x303.jpg">
+
+                <h5>The Lean Startup</h5>
+
+                <p>Learn how successful startups grow with less risk.</p>
+                <div class="price">
+                    <span class="new-price">₹349</span>
+                    <span class="old-price">₹499</span>
+                </div>
+
+                <button>Add to Cart</button>
+            </div>
+
+             <div class="book-card">
+                <span class="discount-badge">40% OFF</span>
+                <img src="https://m.media-amazon.com/images/I/51zGCdRQXOL._SL1200_.jpg">
+
+                <h5>Zero To One</h5>
+
+                <p>Discover how groundbreaking ideas create billion-dollar companies.</p>
+                <div class="price">
+                    <span class="new-price">₹449</span>
+                    <span class="old-price">₹699</span>
+                </div>
+
+                <button>Add to Cart</button>
+            </div>
+
+             <div class="book-card">
+                <span class="discount-badge">29% OFF</span>
+                <img src="https://m.media-amazon.com/images/I/71LhjimPd8L._SL1500_.jpg">
+
+                <h5>Good to Great</h5>
+
+                <p>Why some companies thrive while others remain ordinary.</p>
+                <div class="price">
+                    <span class="new-price">₹245</span>
+                    <span class="old-price">₹398</span>
+                </div>
+
+                <button>Add to Cart</button>
+            </div>
+
+             <div class="book-card">
+                <span class="discount-badge">25% OFF</span>
+                <img src="https://kinsta.com/wp-content/uploads/2021/10/rich-dad-poor-dad-book.jpg">
+
+                <h5>Rich Dad Poor Dad</h5>
+
+                <p>Change the way you think about money forever.</p>
+                <div class="price">
+                    <span class="new-price">₹449</span>
+                    <span class="old-price">₹699</span>
+                </div>
+
+                <button>Add to Cart/button>
+            </div>
+
+             <div class="book-card">
+                <span class="discount-badge">50% OFF</span>
+                <img src="https://5.imimg.com/data5/SELLER/Default/2025/11/558335085/CJ/ZN/MY/255255435/the-intelligent-investor-business-finance-book-500x500.jpg">
+
+                <h5>The Intelligent Investor</h5>
+
+                <p>The investing guide trusted by millionaires for decades.</p>
+                <div class="price">
+                    <span class="new-price">₹549</span>
+                    <span class="old-price">₹699</span>
+                </div>
+
+                <button>Add to Cart</button>
+            </div>
+
+            
+
+        </section>
+
+        <section id="Review">
+
+            <h2>Browse By Category</h2>
+
+            <div>
+                <h4>📓 Fiction</h4>
+                <p>“Escape into imaginative worlds filled with unforgettable characters and captivating stories!”</p>
+            </div>
+
+            <div>
+                <h4>📙 Biographies</h4>
+                <p>“Read authentic stories that reveal the people behind great accomplishments!”</p>
+            </div>
+
+            <div>
+                <h4>📗 Self-Help</h4>
+                <p>“Turn self-doubt into self-belief and challenges into opportunities!”</p>
+            </div>
+
+            <div>
+                <h4>📕 Business</h4>
+                <p>“Master the skills needed to grow, manage, and lead with confidence!”</p>
+            </div>
+
+
+        </section>
+
+
+    </main>
+     
+    <footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-section">
+      <h2 class="logo">📚 BookHive</h2>
+      <p>
+        India's favorite online bookstore.<br>
+        Curated selection of books from<br>
+        Indian and international authors.
+      </p>
+    </div>
+
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="books.html">All Books</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h3>Categories</h3>
+      <ul>
+        <li><a href="#">Fiction</a></li>
+        <li><a href="#">Self-Help</a></li>
+        <li><a href="#">Biographies</a></li>
+        <li><a href="#">Business</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h3>Connect With Us</h3>
+      <ul>
+        <li>📘 <a href="#">Facebook</a></li>
+        <li>📷 <a href="#">Instagram</a></li>
+        <li>🐦 <a href="#">Twitter</a></li>
+        <li>💼 <a href="#">LinkedIn</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <hr>
+
+  <div class="footer-bottom">
+    <p>© 2026 BookHive. Built with ❤️ for book lovers in India.</p>
+  </div>
+</footer>
+
+</body>
+</html>

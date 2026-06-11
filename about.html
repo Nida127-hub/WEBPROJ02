@@ -1,0 +1,371 @@
+<html>
+<head>
+<title>About Us - BookHive</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    color:#333;
+    line-height:1.6;
+
+    background-image:url('https://images.pexels.com/photos/17548877/pexels-photo-17548877.jpeg');
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+    background-repeat:no-repeat;
+}
+body::before{
+    content:'';
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.35);
+    z-index:-1;
+}
+
+/* HEADER */
+header{
+    background:linear-gradient(135deg,#193822,#193822);
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    color:rgb(255, 255, 255);
+    font-size:2rem;
+    font-weight:700;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    color:#193822;
+}
+
+/* HERO */
+.hero{
+    font-family: 'Cormorant Garamond', serif;
+    text-align:center;
+    padding:80px 20px;
+    background-size:cover;
+    background-position:center;
+    color:rgb(239, 171, 35);
+}
+
+.hero h1{
+    font-family: 'Cormorant Garamond', serif;
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+.hero p{
+    color:rgb(252, 251, 251);
+    font-size:1.2rem;
+}
+
+/* SECTIONS */
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    padding:60px 0;
+}
+
+.section-title{
+    font-family: 'Cormorant Garamond', serif;
+    text-align:center;
+    font-size:2.2rem;
+    color:black;
+    margin-bottom:30px;
+}
+.section-story{
+    font-family: 'Cormorant Garamond', serif;
+    text-align:center;
+    font-size:2.2rem;
+    color:rgb(239, 171, 35);
+    margin-bottom:30px;
+}
+
+.story,
+.mission,
+.team,
+.contact-box{
+    background:rgba(255,255,255,0.95);
+    backdrop-filter:blur(8px);
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    margin-bottom:40px;
+}
+
+/* STATS */
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:25px;
+    margin:50px 0;
+}
+
+.stat-card{
+    background:rgba(255,255,255,0.95);
+    backdrop-filter:blur(8px);
+    padding:30px;
+    text-align:center;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+.stat-card h2{
+    color:#193822;
+    font-size:2rem;
+}
+
+.stat-card p{
+    color:#666;
+}
+
+/* WHY CHOOSE US */
+.features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.feature{
+    background:rgba(255,255,255,0.95);
+    backdrop-filter:blur(8px);
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+
+.feature h3{
+    color:#193822;
+    margin-bottom:10px;
+}
+
+/* FOOTER */
+footer{
+    background:#193822;
+    color:white;
+    padding:50px 8%;
+}
+
+.footer-container{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:30px;
+}
+
+.footer-links ul{
+    list-style:none;
+}
+
+.footer-links ul li{
+    margin:10px 0;
+}
+
+.footer-links a{
+    color:white;
+    text-decoration:none;
+}
+
+.footer-links a:hover{
+    color:#193822;
+}
+
+.footer-bottom{
+    border-top:1px solid #193822(255,255,255,0.2);
+}
+
+@media(max-width:768px){
+
+    header{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero h1{
+        font-size:2.2rem;
+    }
+}
+</style>
+</head>
+<body>
+<header>
+    <h1 class="logo">📚 BookHive</h1>
+    <nav>
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="books.html">Books</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="cart.html">🛒 Cart</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>About BookHive</h1>
+    <p>Our story, our mission, our love for books</p>
+</section>
+
+<div class="container">
+    <div class="story">
+        <h2 class="section-title">Our Story</h2>
+        <p>
+            BookHive was born in 2024 from a simple idea — every Indian reader deserves
+            easy access to the best books from around the world, at fair prices,
+            delivered to their doorstep.
+        </p>
+        <br>
+        <p>
+            Founded in Bengaluru by a small team of book enthusiasts, we've grown into
+            India's go-to destination for fiction, self-help, biographies, business
+            books, and more. We believe books have the power to change lives, spark
+            new ideas, and connect people across cultures.
+        </p>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <h2>50K+</h2>
+            <p>Books Available</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>2L+</h2>
+            <p>Happy Customers</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>500+</h2>
+            <p>Indian Authors</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>95%</h2>
+            <p>Customer Satisfaction</p>
+        </div>
+    </div>
+
+    <div class="mission">
+        <h2 class="section-title">Our Mission</h2>
+        <p>
+            To make great books accessible to every Indian reader. We carefully
+            curate our collection, partner with Indian publishers, and offer fair
+            prices so that the cost of knowledge never becomes a barrier.
+        </p>
+    </div>
+
+    <h2 class="section-story">Why Choose BookHive?</h2>
+    <div class="features">
+
+        <div class="feature">
+            <h3>📚 Curated Selection</h3>
+            <p>Every book in our catalog is hand-picked by our team of avid readers.</p>
+        </div>
+
+        <div class="feature">
+            <h3>💰 Fair Prices</h3>
+            <p>Direct partnerships with publishers mean better prices for you.</p>
+        </div>
+
+        <div class="feature">
+            <h3>🚚 Free Delivery</h3>
+            <p>Free shipping across India on all orders.</p>
+        </div>
+
+        <div class="feature">
+            <h3>🔄 Easy Returns</h3>
+            <p>Not satisfied? Return within 7 days, no questions asked.</p>
+        </div>
+
+    </div>
+    <br>
+
+    <div class="team">
+        <h2 class="section-title">Our Team</h2>
+        <p>
+            We're a small team of book lovers, designers, and engineers based in
+            Bengaluru. We work every day to bring you a better book-shopping
+            experience. When we're not reading, you'll find us exploring local cafes,
+            debating which novel to read next, or playing with our office cat,
+            Atticus.
+        </p>
+    </div>
+
+    <div class="contact-box">
+        <h2 class="section-title">Get In Touch</h2>
+        <p>
+    Have a question, suggestion, or just want to recommend a book?
+    We'd love to hear from you. Whether you need help finding your next
+    great read, have feedback about our collection, or simply want to
+    share your thoughts, our team is always ready to assist.
+    Reach out to us and we'll get back to you as soon as possible.
+        </p>
+    </div>
+
+</div>
+
+<footer>
+    <div class="footer-container">
+
+        <div>
+            <h2>📚 BookHive</h2>
+            <p>India's favorite online bookstore.</p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="books.html">All Books</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 BookHive. All rights reserved.</p>
+    </div>
+
+</footer>
+
+</body>
+</html>
+
