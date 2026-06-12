@@ -131,9 +131,6 @@
             box-shadow:0 5px 20px rgba(0,0,0,0.1);
         }
 
-        #hive div:hover{
-            transform:translateY(-10px);
-        }
 
         #hive img{
             width:110%;
@@ -319,15 +316,25 @@
             transform: translateY(-3px);
             box-shadow: 0 15px 30px rgba(0,0,0,0.3);
         }
-        .book-card {
+        .book-card{
             position: relative;
-            width: 250px;
+            width: 100%;
             padding: 15px;
             border: 1px solid #ddd;
             border-radius: 10px;
             text-align: center;
-        }
 
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .book-card p{
+            flex-grow: 1;
+        }
+        .price{
+            margin-top: auto;
+            margin-bottom: 15px;
+        }
         .discount-badge {
             position: absolute;
             top: 10px;
