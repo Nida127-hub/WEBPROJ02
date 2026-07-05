@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html>
 <head>
 <title>All Books - BookHive</title>
@@ -171,8 +172,8 @@ nav a:hover{
     gap:15px;
 }
 
-.category-list a{
-    text-decoration:none;
+.category-list button{
+    border:none;
     color:#193822;
     background:white;
     padding:12px 25px;
@@ -180,9 +181,11 @@ nav a:hover{
     font-weight:600;
     box-shadow:0 4px 15px rgba(0,0,0,0.08);
     transition:.3s;
+    cursor:pointer;
+    font-size:1rem;
 }
 
-.category-list a:hover{
+.category-list button:hover, .category-list button.active-pill {
     background:#193822;
     color:white;
     transform:translateY(-4px);
@@ -199,6 +202,7 @@ nav a:hover{
 }
 
 .book-card{
+    position: relative;
     background:white;
     border-radius:25px;
     overflow:hidden;
@@ -214,7 +218,7 @@ nav a:hover{
 }
 
 .book-card img{
-    width:110%;
+    width:100%;
     height:390px;
     object-fit:cover;
 }
@@ -223,23 +227,65 @@ nav a:hover{
     margin-top:15px;
     font-size:1.3rem;
     color:#222;
+    padding:0 10px;
 }
 
 .author{
-    color:#fdfafa;
-    margin:8px 0;
+    color:#555;
+    margin:4px 0;
+    font-style: italic;
+}
+
+.description {
+    font-size: 0.9rem;
+    color: #777;
+    padding: 0 15px;
+    margin-bottom: 8px;
+    height: 40px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2; /* Added for standard browser support */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 .rating{
     color:#193822;
     font-weight:600;
+    font-size: 0.9rem;
 }
 
 .price{
     color:#193822;
+    margin:10px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.new-price {
     font-size:1.4rem;
     font-weight:700;
-    margin:10px 0;
+}
+
+.old-price {
+    font-size:1.1rem;
+    color:#999;
+    text-decoration: line-through;
+}
+
+.discount-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #1f8721;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    z-index: 10;
 }
 
 .add-to-cart{
@@ -268,21 +314,17 @@ footer{
 
 /* RESPONSIVE */
 @media(max-width:768px){
-
     header{
         flex-direction:column;
         gap:15px;
     }
-
     nav{
         flex-wrap:wrap;
         justify-content:center;
     }
-
     .page-header h2{
         font-size:2.2rem;
     }
-
     .search-box{
         flex-direction:column;
     }
@@ -297,7 +339,7 @@ footer{
             <a href="books.html">Books</a>
             <a href="about.html">About</a>
             <a href="contact.html">Contact</a>
-            <a href="cart.html">🛒 Cart (0)</a>
+            <a href="cart.html">🛒 Cart (<span id="cart-count">0</span>)</a>
             <a href="login.html">Login</a>
         </nav>
     </header>
@@ -314,7 +356,7 @@ footer{
         id="search-input"
         placeholder="Search books, authors, or genres..."
         >
-        <button type="button">Search</button>
+        <button type="button" id="search-btn">Search</button>
     </div>
     <div class="filter-controls">
         <label for="category-filter">Category:</label>
@@ -337,68 +379,284 @@ footer{
  <section class="categories-quick">
     <h3>Popular Categories</h3>
     <ul class="category-list">
-    <li><a href="#fiction">Fiction</a></li>
-    <li><a href="#Biography">Biographies</a></li>
-    <li><a href="#selfhelp">Self Help</a></li>
-    <li><a href="#business">Business</a></li>
+        <li><button type="button" class="category-pill" data-target="fiction">Fiction</button></li>
+        <li><button type="button" class="category-pill" data-target="biography">Biographies</button></li>
+        <li><button type="button" class="category-pill" data-target="selfhelp">Self Help</button></li>
+        <li><button type="button" class="category-pill" data-target="business">Business</button></li>
     </ul>
  </section>
 <section class="books-grid" id="books-container">
-
-    <article class="book-card">
-        <a href="wingsoffire.html">
-            <img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1588286863i/634583.jpg">
-        </a>
-
-        <h3>
-            Wings of Fire
-        </h3>
-
-        <p class="author">A.P.J. Abdul Kalam</p>
-        <p class="rating">⭐ 4.8 (2,341 reviews)</p>
-        <p class="price">₹299</p>
-        <button class="add-to-cart" data-id="1">Add to Cart</button>
-    </article>
-
-    <article class="book-card">
-        <a href="thealchemist.html">
-            <img src="https://1.bp.blogspot.com/-NhWO3871_aI/XV0EV-X8oWI/AAAAAAAAANs/a4-Y70skbT0TgZVEpPBmSo0W0f3PWWfxgCLcBGAs/s1600/The%2BAlchemist%2BBook%2BCover.jpg"
-            alt="The Alchemist"
-            loading="lazy">
-        </a>
-
-        <h3>
-            The Alchemist
-        </h3>
-
-        <p class="author">Paulo Coelho</p>
-        <p class="rating">⭐ 4.7 (5,012 reviews)</p>
-        <p class="price">₹349</p>
-        <button class="add-to-cart" data-id="2">Add to Cart</button>
-    </article>
-
-    <article class="book-card">
-        <a href="atomic.html">
-            <img src="https://booklounge.lk/wp-content/uploads/2025/03/81F90H7hnML._SL1500_-768x1176.jpg"
-            alt="Atomic Habits"
-            loading="lazy">
-        </a>
-
-        <h3>
-            Atomic Habits
-        </h3>
-
-        <p class="author">James Clear</p>
-        <p class="rating">⭐ 4.9 (8,420 reviews)</p>
-        <p class="price">₹499</p>
-        <button class="add-to-cart" data-id="3">Add to Cart</button>
-    </article>
-
-   </section>
-</section>
+    </section>
 </main>
 <footer>
- <p>&copy; 2026 BookHive. All rights reserved.</p>
+ <p>© 2026 BookHive. All rights reserved.</p>
  </footer>
+
+<script>
+// 1. Expanded Data Array with all 8 books complete with pricing and badges
+const booksData = [
+    {
+        id: "1",
+        title: "Wings of Fire",
+        author: "A.P.J. Abdul Kalam",
+        desc: "An autobiography outlining the early life and achievements of Kalam.",
+        price: 299,
+        oldPrice: 349,
+        discount: "24% OFF",
+        rating: 4.8,
+        reviews: "2,341 reviews",
+        category: "biography",
+        image: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1588286863i/634583.jpg",
+        link: "wingsoffire.html"
+    },
+    {
+        id: "2",
+        title: "The Alchemist",
+        author: "Paulo Coelho",
+        desc: "A magical story of Santiago follow-through to find his worldly treasure.",
+        price: 349,
+        oldPrice: 699,
+        discount: "47% OFF",
+        rating: 4.7,
+        reviews: "5,012 reviews",
+        category: "fiction",
+        image: "https://m.media-amazon.com/images/I/51bVNTqHFlL._SL1331_.jpg",
+        link: "thealchemist.html"
+    },
+    {
+        id: "3",
+        title: "Atomic Habits",
+        author: "James Clear",
+        desc: "An easy and proven framework to construct good habits and shatter old ones.",
+        price: 499,
+        oldPrice: 321,
+        discount: "21% OFF",
+        rating: 4.9,
+        reviews: "8,420 reviews",
+        category: "selfhelp",
+        image: "https://booklounge.lk/wp-content/uploads/2025/03/81F90H7hnML._SL1500_-768x1176.jpg",
+        link: "atomic.html"
+    },
+    {
+        id: "4",
+        title: "The Great Gatsby",
+        author: "F. Scott Fitzgerald",
+        desc: "Luxury, secrets, and a love story doomed by obsession.",
+        price: 449,
+        oldPrice: 599,
+        discount: "41% OFF",
+        rating: 4.5,
+        reviews: "1,829 reviews",
+        category: "fiction",
+        image: "https://tse2.mm.bing.net/th/id/OIP.L49sTSBBIro-tBXV6jlZOQHaJt?rs=1&pid=ImgDetMain&o=7&rm=3",
+        link: "greatgatsby.html"
+    },
+    {
+        id: "5",
+        title: "The Diary of a Young Girl",
+        author: "Anne Frank",
+        desc: "A young girl's hope shines through history's darkest days.",
+        price: 249,
+        oldPrice: 499,
+        discount: "48% OFF",
+        rating: 4.8,
+        reviews: "3,114 reviews",
+        category: "biography",
+        image: "https://www.pluggedin.com/wp-content/uploads/2020/01/anne-frank-diary-of-a-young-girl-cover-image-1264x2048.jpeg",
+        link: "diaryofyounggirl.html"
+    },
+    {
+        id: "6",
+        title: "Think and Grow Rich",
+        author: "Napoleon Hill",
+        desc: "Unlock the mindset behind extraordinary success and wealth.",
+        price: 289,
+        oldPrice: 459,
+        discount: "33% OFF",
+        rating: 4.6,
+        reviews: "4,293 reviews",
+        category: "selfhelp",
+        image: "https://www.mystore.in/s/62ea2c599d1398fa16dbae0a/g/6931bed0dedd2ab90b2dd67e/think-grow-rich.jpg",
+        link: "thinkandgrowrich.html"
+    },
+    {
+        id: "7",
+        title: "The Intelligent Investor",
+        author: "Benjamin Graham",
+        desc: "The investing guide trusted by millionaires for decades.",
+        price: 549,
+        oldPrice: 699,
+        discount: "50% OFF",
+        rating: 4.7,
+        reviews: "2,640 reviews",
+        category: "business",
+        image: "https://5.imimg.com/data5/SELLER/Default/2025/11/558335085/CJ/ZN/MY/255255435/the-intelligent-investor-business-finance-book-500x500.jpg",
+        link: "investor.html"
+    },
+    {
+        id: "8",
+        title: "Rich Dad Poor Dad",
+        author: "Robert T. Kiyosaki",
+        desc: "Change the way you think about money forever.",
+        price: 449,
+        oldPrice: 699,
+        discount: "25% OFF",
+        rating: 4.8,
+        reviews: "6,712 reviews",
+        category: "business",
+        image: "https://kinsta.com/wp-content/uploads/2021/10/rich-dad-poor-dad-book.jpg",
+        link: "richdad.html"
+    }
+];
+
+const booksContainer = document.getElementById("books-container");
+const searchInput = document.getElementById("search-input");
+const searchBtn = document.getElementById("search-btn");
+const categoryFilter = document.getElementById("category-filter");
+const sortFilter = document.getElementById("sort");
+const categoryPills = document.querySelectorAll(".category-pill");
+
+// 2. Render function logic
+function renderBooks(booksToDisplay) {
+    booksContainer.innerHTML = "";
+    
+    if (booksToDisplay.length === 0) {
+        booksContainer.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 40px; color: white; font-size: 1.2rem;">No books found matching your criteria.</div>`;
+        return;
+    }
+
+    booksToDisplay.forEach(book => {
+        // Build discount badge element if present
+        let badgeHTML = book.discount ? `<span class="discount-badge">${book.discount}</span>` : '';
+        
+        // Build price element structure with slash markup check
+        let priceHTML = book.oldPrice ? 
+            `<span class="new-price">₹${book.price}</span><span class="old-price">₹${book.oldPrice}</span>` : 
+            `<span class="new-price">₹${book.price}</span>`;
+
+        booksContainer.innerHTML += `
+            <article class="book-card">
+                ${badgeHTML}
+                <a href="${book.link}">
+                    <img src="${book.image}" alt="${book.title}">
+                </a>
+                <h3>${book.title}</h3>
+                <p class="author">By ${book.author}</p>
+                <p class="description">${book.desc}</p>
+                <p class="rating">⭐ ${book.rating} (${book.reviews})</p>
+                <div class="price">
+                    ${priceHTML}
+                </div>
+                <button class="add-to-cart" data-id="${book.id}">Add to Cart</button>
+            </article>
+        `;
+    });
+
+    attachCartEvents();
+}
+
+// 3. Filter and Sort execution
+function filterAndSortBooks() {
+    let query = searchInput.value.toLowerCase().trim();
+    let selectedCategory = categoryFilter.value;
+    let selectedSort = sortFilter.value;
+
+    let filtered = booksData.filter(book => {
+        let matchesSearch = book.title.toLowerCase().includes(query) || 
+                            book.author.toLowerCase().includes(query) || 
+                            book.category.toLowerCase().includes(query);
+        let matchesCategory = (selectedCategory === "all" || book.category === selectedCategory);
+        return matchesSearch && matchesCategory;
+    });
+
+    if (selectedSort === "price-low") {
+        filtered.sort((a, b) => a.price - b.price);
+    } else if (selectedSort === "price-high") {
+        filtered.sort((a, b) => b.price - a.price);
+    } else if (selectedSort === "rating") {
+        filtered.sort((a, b) => b.rating - a.rating);
+    }
+
+    renderBooks(filtered);
+}
+
+// 4. Cart storage events
+function attachCartEvents() {
+    const cartButtons = document.querySelectorAll(".add-to-cart");
+    cartButtons.forEach(button => {
+        button.addEventListener("click", function() {
+            const bookId = this.getAttribute("data-id");
+            const targetBook = booksData.find(b => b.id === bookId);
+
+            if (!targetBook) return;
+
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let existingItem = cart.find(item => item.title === targetBook.title);
+            
+            if (existingItem) {
+                existingItem.quantity = (existingItem.quantity || 1) + 1;
+            } else {
+                cart.push({
+                    title: targetBook.title,
+                    author: targetBook.author,
+                    price: "₹" + targetBook.price,
+                    image: targetBook.image,
+                    quantity: 1
+                });
+            }
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+            updateCartCount();
+            alert(`"${targetBook.title}" has been added to your cart!`);
+        });
+    });
+}
+
+function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const countElement = document.getElementById("cart-count");
+    if (countElement) {
+        let totalItems = cart.reduce((sum, item) => sum + (parseInt(item.quantity) || 1), 0);
+        countElement.textContent = totalItems;
+    }
+}
+
+// 5. Global Event bindings
+searchBtn.addEventListener("click", filterAndSortBooks);
+searchInput.addEventListener("keyup", (e) => {
+    if (e.key === "Enter") filterAndSortBooks();
+});
+categoryFilter.addEventListener("change", () => {
+    categoryPills.forEach(p => {
+        if(p.getAttribute("data-target") === categoryFilter.value) {
+            p.classList.add("active-pill");
+        } else {
+            p.classList.remove("active-pill");
+        }
+    });
+    filterAndSortBooks();
+});
+sortFilter.addEventListener("change", filterAndSortBooks);
+
+categoryPills.forEach(pill => {
+    pill.addEventListener("click", function() {
+        const targetCategory = this.getAttribute("data-target");
+
+        if (categoryFilter.value === targetCategory) {
+            categoryFilter.value = "all";
+            this.classList.remove("active-pill");
+        } else {
+            categoryFilter.value = targetCategory;
+            categoryPills.forEach(p => p.classList.remove("active-pill"));
+            this.classList.add("active-pill");
+        }
+        filterAndSortBooks();
+    });
+});
+
+// Boot operations
+renderBooks(booksData);
+updateCartCount();
+</script>
 </body>
 </html>

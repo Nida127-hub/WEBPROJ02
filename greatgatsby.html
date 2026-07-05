@@ -1,0 +1,223 @@
+<html>
+<head>
+<title>Wings of Fire - BookHive</title>
+<style>
+   *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:'Poppins',sans-serif;
+    }
+
+    body{
+        background:#f5f7ff;
+        background-image:url('https://images.pexels.com/photos/14917166/pexels-photo-14917166.jpeg');
+    }
+
+    /* HEADER */
+    header{
+        background:#193822;
+        color:white;
+        padding:20px 8%;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+    }
+
+    header h1{
+        font-size:2rem;
+    }
+
+    nav{
+        display:flex;
+        gap:20px;
+    }
+
+    nav a{
+        color:white;
+        text-decoration:none;
+        transition:0.3s;
+    }
+
+    nav a:hover{
+        color:#d4af37;
+    }
+
+    /* BOOK SECTION */
+    .book-container{
+        max-width:1100px;
+        margin:50px auto;
+        background:white;
+        border-radius:20px;
+        padding:40px;
+        display:flex;
+        gap:40px;
+        box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .book-image img{
+        width:320px;
+        height:450px;
+        object-fit:cover;
+        border-radius:15px;
+    }
+
+    .book-info{
+        flex:1;
+    }
+
+    .book-info h2{
+        color:#193822;
+        font-size:2.5rem;
+        margin-bottom:10px;
+    }
+
+    .author{
+        color:#666;
+        font-size:1.1rem;
+        margin-bottom:15px;
+    }
+
+    .rating{
+        color:#f4b400;
+        font-weight:600;
+        margin-bottom:15px;
+    }
+
+    .price{
+        font-size:2rem;
+        color:#193822;
+        font-weight:bold;
+        margin-bottom:20px;
+    }
+
+    .description{
+        line-height:1.8;
+        color:#444;
+        margin-bottom:25px;
+    }
+
+    .details{
+        margin-bottom:25px;
+    }
+
+    .details p{
+        margin-bottom:10px;
+    }
+
+    .btn{
+        display:inline-block;
+        background:#193822;
+        color:white;
+        text-decoration:none;
+        padding:12px 25px;
+        border-radius:30px;
+        margin-right:10px;
+        transition:0.3s;
+    }
+
+    .btn:hover{
+        background:#2b5c38;
+    }
+
+    /* FOOTER */
+    footer{
+        background:#193822;
+        color:white;
+        text-align:center;
+        padding:20px;
+        margin-top:50px;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+
+        .book-container{
+            flex-direction:column;
+            text-align:center;
+        }
+
+        .book-image img{
+            width:100%;
+            max-width:300px;
+            height:auto;
+        }
+
+        nav{
+            flex-wrap:wrap;
+            justify-content:center;
+        }
+
+        header{
+            flex-direction:column;
+            gap:15px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>📚 BookHive</h1>
+
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="books.html">Books</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html">🛒 Cart</a>
+        <a href="login.html">Login</a>
+    </nav>
+</header>
+
+<section class="book-container">
+
+    <div class="book-image">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.L49sTSBBIro-tBXV6jlZOQHaJt?rs=1&pid=ImgDetMain&o=7&rm=3">
+    </div>
+
+    <div class="book-info">
+
+        <h2>The Great Gatsby</h2>
+
+        <p class="author">By F. Scott Fitzgerald</p>
+
+        <p class="rating">⭐⭐⭐⭐⭐ 4.7 (4,890 Reviews)</p>
+
+        <p class="price">₹449</p>
+
+        <div class="description">
+            <p>
+            The Great Gatsby is a captivating novel set during America's Jazz Age, exploring wealth, ambition, and lost love.
+            </p>
+
+            <p>
+            Narrated by Nick Carraway, the story revolves around the mysterious millionaire Jay Gatsby and his obsession with Daisy Buchanan.
+            </p>
+
+            <p>
+            Its rich symbolism and unforgettable characters have made it a cornerstone of modern literature.
+            </p>
+        </div>
+
+        <div class="details">
+            <p><strong>Author:</strong> F. Scott Fitzgerald</p>
+            <p><strong>Genre:</strong> Classic, Fiction</p>
+            <p><strong>Language:</strong> English</p>
+            <p><strong>Pages:</strong> 208</p>
+            <p><strong>Publisher:</strong> Scribner</p>
+        </div>
+
+        <a href="cart.html" class="btn">🛒 Add to Cart</a>
+        <a href="books.html" class="btn">📚 Back to Books</a>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 BookHive. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

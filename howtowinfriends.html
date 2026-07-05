@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>How to Win Friends and Influence People - BookHive</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{
+background:#f5f7ff;
+background-image:url('https://images.pexels.com/photos/14917166/pexels-photo-14917166.jpeg');
+background-size:cover;
+}
+header{
+background:#193822;
+color:white;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+header h1{font-size:2rem;}
+nav{display:flex;gap:20px;}
+nav a{color:white;text-decoration:none;}
+nav a:hover{color:#d4af37;}
+.book-container{
+max-width:1100px;
+margin:50px auto;
+background:white;
+border-radius:20px;
+padding:40px;
+display:flex;
+gap:40px;
+box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+.book-image img{
+width:320px;
+height:450px;
+object-fit:cover;
+border-radius:15px;
+}
+.book-info{flex:1;}
+.book-info h2{color:#193822;font-size:2.5rem;margin-bottom:10px;}
+.author{color:#666;margin-bottom:15px;}
+.rating{color:#f4b400;font-weight:bold;margin-bottom:15px;}
+.price{font-size:2rem;color:#193822;font-weight:bold;margin-bottom:20px;}
+.description{line-height:1.8;margin-bottom:25px;}
+.details p{margin-bottom:10px;}
+.btn{
+display:inline-block;
+background:#193822;
+color:white;
+padding:12px 25px;
+border-radius:30px;
+text-decoration:none;
+margin-right:10px;
+cursor:pointer;
+border:none;
+}
+.btn:hover{background:#2b5c38;}
+footer{
+background:#193822;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:50px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>📚 BookHive</h1>
+
+<nav>
+<a href="home.html">Home</a>
+<a href="books.html">Books</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="cart.html">🛒 Cart</a>
+<a href="login.html">Login</a>
+</nav>
+</header>
+
+<section class="book-container">
+
+<div class="book-image">
+<img src="https://tse1.mm.bing.net/th/id/OIP.OcLzDeOoJPqhrmgnHqoIlgHaL5?rs=1&pid=ImgDetMain&o=7&rm=3">
+</div>
+
+<div class="book-info">
+
+<h2>How to Win Friends and Influence People</h2>
+
+<p class="author">By Dale Carnegie</p>
+
+<p class="rating">⭐⭐⭐⭐⭐ 4.9 (18,500 Reviews)</p>
+
+<p class="price">₹277</p>
+
+<div class="description">
+<p>
+One of the best-selling self-help books of all time, teaching timeless principles of communication and leadership.
+</p>
+
+<p>
+Dale Carnegie explains how kindness, empathy, and genuine interest in others can transform both personal and professional relationships.
+</p>
+
+<p>
+Filled with practical advice and real-life examples, this classic remains relevant even today.
+</p>
+</div>
+
+<div class="details">
+<p><strong>Author:</strong> Dale Carnegie</p>
+<p><strong>Genre:</strong> Self Help</p>
+<p><strong>Language:</strong> English</p>
+<p><strong>Pages:</strong> 288</p>
+<p><strong>Publisher:</strong> Simon & Schuster</p>
+</div>
+
+<button class="btn" onclick="addToCart()">🛒 Add to Cart</button>
+
+<a href="books.html" class="btn">📚 Back to Books</a>
+
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 BookHive. All rights reserved.</p>
+</footer>
+
+<script>
+function addToCart(){
+let cart=JSON.parse(localStorage.getItem("cart"))||[];
+
+cart.push({
+title:"How to Win Friends and Influence People",
+author:"Dale Carnegie",
+price:"₹277",
+image:"https://tse1.mm.bing.net/th/id/OIP.OcLzDeOoJPqhrmgnHqoIlgHaL5?rs=1&pid=ImgDetMain&o=7&rm=3"
+});
+
+localStorage.setItem("cart",JSON.stringify(cart));
+alert("Book added to cart!");
+}
+</script>
+
+</body>
+</html>

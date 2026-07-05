@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Long Walk to Freedom - BookHive</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f5f7ff;
+background-image:url('https://images.pexels.com/photos/14917166/pexels-photo-14917166.jpeg');
+}
+
+header{
+background:#193822;
+color:white;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+header h1{
+font-size:2rem;
+}
+
+nav{
+display:flex;
+gap:20px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+transition:.3s;
+}
+
+nav a:hover{
+color:#d4af37;
+}
+
+.book-container{
+max-width:1100px;
+margin:50px auto;
+background:white;
+border-radius:20px;
+padding:40px;
+display:flex;
+gap:40px;
+box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+.book-image img{
+width:320px;
+height:450px;
+object-fit:cover;
+border-radius:15px;
+}
+
+.book-info{
+flex:1;
+}
+
+.book-info h2{
+font-size:2.5rem;
+color:#193822;
+margin-bottom:10px;
+}
+
+.author{
+color:#666;
+margin-bottom:15px;
+}
+
+.rating{
+color:#f4b400;
+font-weight:600;
+margin-bottom:15px;
+}
+
+.price{
+font-size:2rem;
+font-weight:bold;
+color:#193822;
+margin-bottom:20px;
+}
+
+.description{
+line-height:1.8;
+color:#444;
+margin-bottom:25px;
+}
+
+.details p{
+margin-bottom:10px;
+}
+
+.btn{
+display:inline-block;
+padding:12px 25px;
+background:#193822;
+color:white;
+text-decoration:none;
+border-radius:30px;
+margin-right:10px;
+transition:.3s;
+}
+
+.btn:hover{
+background:#2b5c38;
+}
+
+footer{
+background:#193822;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:50px;
+}
+
+@media(max-width:768px){
+.book-container{
+flex-direction:column;
+text-align:center;
+}
+.book-image img{
+width:100%;
+max-width:300px;
+height:auto;
+}
+header{
+flex-direction:column;
+gap:15px;
+}
+nav{
+flex-wrap:wrap;
+justify-content:center;
+}
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>📚 BookHive</h1>
+
+<nav>
+<a href="home.html">Home</a>
+<a href="books.html">Books</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="cart.html">🛒 Cart</a>
+<a href="login.html">Login</a>
+</nav>
+
+</header>
+
+<section class="book-container">
+
+<div class="book-image">
+<img src="https://m.media-amazon.com/images/I/81ROb+GiBdL.jpg">
+</div>
+
+<div class="book-info">
+
+<h2>Long Walk to Freedom</h2>
+
+<p class="author">By Nelson Mandela</p>
+
+<p class="rating">⭐⭐⭐⭐⭐ 4.9 (8,120 Reviews)</p>
+
+<p class="price">₹266</p>
+
+<div class="description">
+
+<p>
+Long Walk to Freedom is Nelson Mandela's powerful autobiography that chronicles his extraordinary journey from a small South African village to becoming the nation's first democratically elected president.
+</p>
+
+<p>
+The book shares his years of struggle against apartheid, his 27 years in prison, and his unwavering commitment to justice, equality, and human dignity.
+</p>
+
+<p>
+It is an inspiring story of courage, forgiveness, and leadership that continues to motivate millions across the world.
+</p>
+
+</div>
+
+<div class="details">
+
+<p><strong>Author:</strong> Nelson Mandela</p>
+
+<p><strong>Genre:</strong> Biography, History</p>
+
+<p><strong>Language:</strong> English</p>
+
+<p><strong>Pages:</strong> 656</p>
+
+<p><strong>Publisher:</strong> Little, Brown and Company</p>
+
+</div>
+
+<a href="cart.html" class="btn">🛒 Add to Cart</a>
+
+<a href="books.html" class="btn">📚 Back to Books</a>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>© 2026 BookHive. All rights reserved.</p>
+
+</footer>
+
+</body>
+</html>

@@ -117,7 +117,7 @@
             grid-column:1/-1;
         }
 
-        #hive div{
+        #hive div.book-card{
             background:#fdfdfd;
             padding:20px;
             border-radius:20px;
@@ -128,10 +128,11 @@
 
 
         #hive img{
-            width:110%;
-            height:450px;
-            object-fit:cover;
+            width:100%;
+            height:380px;
+            object-fit:contain;
             border-radius:15px;
+            background: #fdfdfd;
         }
 
         #hive h5{
@@ -340,6 +341,7 @@
             border-radius: 4px;
             font-size: 12px;
             font-weight: bold;
+            z-index: 10;
         }
 
         .price {
@@ -371,7 +373,6 @@
 <body>
 <main>
 
-
         <section id="Aboutbookhive">
 
             <h2>📚 Welcome To BookHive!!</h2>
@@ -380,7 +381,6 @@
                 Your ultimate destination for discovering amazing books across every genre. Whether you're searching for bestselling novels, hidden gems, or your next favorite read, BookHive helps you explore the world of literature with ease.
             </p>
 
-    
         <nav>
             <ul>
                 <li><a href="home.html"><b><h3>Home</h3></b></a></li>
@@ -408,353 +408,243 @@
 
             <div class="book-card">
                 <span class="discount-badge">30% OFF</span>
-
-                <img src="https://cdn2.penguin.com.au/covers/original/9781784870799.jpg">
-
+                <a href="tokillamockingbird.html"><img src="https://cdn2.penguin.com.au/covers/original/9781784870799.jpg"></a>
                 <h5>To Kill a Mockingbird</h5>
-
                 <p>A powerful story of courage, justice, and unforgettable life lessons.</p>
-
                 <div class="price">
                     <span class="new-price">₹349</span>
                     <span class="old-price">₹499</span>
                 </div>
-
-                <a href="cart.html">
-                    <button>Add to Cart</button>
-                </a>
+                <button class="add-to-cart-btn" data-id="1" data-title="To Kill a Mockingbird" data-price="349" data-image="https://cdn2.penguin.com.au/covers/original/9781784870799.jpg">Add to Cart</button>
             </div>
 
             <div class="book-card">
                 <span class="discount-badge">20% OFF</span>
-
-                <img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1618569644i/57753973.jpg">
-
+                <a href="1984.html"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1618569644i/57753973.jpg"></a>
                 <h5>1984</h5>
-
                 <p>Dystopian world where surveillance controls truth, freedom, and thought.</p>
                 <div class="price">
                     <span class="new-price">₹249</span>
                     <span class="old-price">₹399</span>
                 </div>
-
-                <a href="cart.html">
-                    <button>Add to Cart</button>
-                </a>
+                <button class="add-to-cart-btn" data-id="2" data-title="1984" data-price="249" data-image="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1618569644i/57753973.jpg">Add to Cart</button>
             </div>
 
             <div class="book-card">
                 <span class="discount-badge">47% OFF</span>
-                <a href="thealchemist.html"><img src="https://1.bp.blogspot.com/-NhWO3871_aI/XV0EV-X8oWI/AAAAAAAAANs/a4-Y70skbT0TgZVEpPBmSo0W0f3PWWfxgCLcBGAs/s1600/The%2BAlchemist%2BBook%2BCover.jpg">
-                </a>
+                <a href="thealchemist.html"><img src="https://m.media-amazon.com/images/I/51bVNTqHFlL._SL1331_.jpg"></a>
                 <h5>The Alchemist</h5>
-
                 <p>Shepherd follows dreams, discovering purpose, destiny, and happiness.</p>
                 <div class="price">
                     <span class="new-price">₹499</span>
                     <span class="old-price">₹699</span>
                 </div>
-
-                <a href="cart.html">
-                    <button>Add to Cart</button>
-                </a>
+                <button class="add-to-cart-btn" data-id="3" data-title="The Alchemist" data-price="499" data-image="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1466865542i/25076411.jpg">Add to Cart</button>
             </div>
 
              <div class="book-card">
                 <span class="discount-badge">26% OFF</span>
-                <img src="https://m.media-amazon.com/images/I/71CvWDPcVEL._SL1500_.jpg">
-
+                <a href="prideandpre.html"><img src="https://m.media-amazon.com/images/I/71CvWDPcVEL._SL1500_.jpg"></a>
                 <h5>Pride and Prejudice</h5>
-
                 <p>Love overcomes pride, prejudice, and social expectations beautifully.</p>
                 <div class="price">
                     <span class="new-price">₹379</span>
                     <span class="old-price">₹499</span>
                 </div>
-
-                <a href="cart.html">
-                    <button>Add to Cart</button>
-                </a>
+                <button class="add-to-cart-btn" data-id="4" data-title="Pride and Prejudice" data-price="379" data-image="https://m.media-amazon.com/images/I/71CvWDPcVEL._SL1500_.jpg">Add to Cart</button>
             </div>
         
              <div class="book-card">
                 <span class="discount-badge">41% OFF</span>
-                <img src="https://tse2.mm.bing.net/th/id/OIP.L49sTSBBIro-tBXV6jlZOQHaJt?rs=1&pid=ImgDetMain&o=7&rm=3">
-
+                <a href="greatgatsby.html"><img src="https://tse2.mm.bing.net/th/id/OIP.L49sTSBBIro-tBXV6jlZOQHaJt?rs=1&pid=ImgDetMain&o=7&rm=3"></a>
                 <h5>The Great Gatsby</h5>
-
                 <p>Luxury, secrets, and a love story doomed by obsession.</p>
                 <div class="price">
                     <span class="new-price">₹449</span>
                     <span class="old-price">₹599</span>
                 </div>
-
-                <a href="cart.html">
-                    <button>Add to Cart</button>
-                </a>
+                <button class="add-to-cart-btn" data-id="5" data-title="The Great Gatsby" data-price="449" data-image="https://tse2.mm.bing.net/th/id/OIP.L49sTSBBIro-tBXV6jlZOQHaJt?rs=1&pid=ImgDetMain&o=7&rm=3">Add to Cart</button>
             </div>
 
             <div class="book-card">
                 <span class="discount-badge">48% OFF</span>
-                <img src="https://www.pluggedin.com/wp-content/uploads/2020/01/anne-frank-diary-of-a-young-girl-cover-image-1264x2048.jpeg">
-
+                <a href="diaryofyounggirl.html"><img src="https://www.pluggedin.com/wp-content/uploads/2020/01/anne-frank-diary-of-a-young-girl-cover-image-1264x2048.jpeg"></a>
                 <h5>The Diary of a Young Girl</h5>
-
                 <p>A young girl's hope shines through history's darkest days.</p>
                 <div class="price">
                     <span class="new-price">₹249</span>
                     <span class="old-price">₹499</span>
                 </div>
-
-                <a href="cart.html">
-                    <button>Add to Cart</button>
-                </a>
+                <button class="add-to-cart-btn" data-id="6" data-title="The Diary of a Young Girl" data-price="249" data-image="https://www.pluggedin.com/wp-content/uploads/2020/01/anne-frank-diary-of-a-young-girl-cover-image-1264x2048.jpeg">Add to Cart</button>
             </div>
 
             <div class="book-card">
                 <span class="discount-badge">42% OFF</span>
-                <img src="https://m.media-amazon.com/images/I/81ROb+GiBdL.jpg">
-
+                <a href="longwalktofreedom.html"><img src="https://m.media-amazon.com/images/I/81ROb+GiBdL.jpg"></a>
                 <h5>Long Walk to Freedom</h5>
-
                 <p>An inspiring fight for freedom that changed a nation.</p>
                 <div class="price">
                     <span class="new-price">₹266</span>
                     <span class="old-price">₹385</span>
                 </div>
-
-                <a href="cart.html">
-                    <button>Add to Cart</button>
-                </a>
+                <button class="add-to-cart-btn" data-id="7" data-title="Long Walk to Freedom" data-price="266" data-image="https://m.media-amazon.com/images/I/81ROb+GiBdL.jpg">Add to Cart</button>
             </div>
 
             <div class="book-card">
                 <span class="discount-badge">24% OFF</span>
-
-                <a href="wingsoffire.html">
-                    <img src="https://th.bing.com/th/id/R.47110bb602899ae265e7dd733c2a8814?rik=NVwS3CwBDUaU5Q&riu=http%3a%2f%2fthebooklane.com%2fcdn%2fshop%2ffiles%2fap.jpg%3fv%3d1751606058&ehk=X03MjO1cG7Ab9fFE5ZmofuuXqMY1HB%2bf9feowcXV3rc%3d&risl=&pid=ImgRaw&r=0"
-                    alt="Wings of Fire">
-                </a>
-
-                <h5>
-                    Wings of Fire
-                </h5>
-
+                <a href="wingsoffire.html"><img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1588286863i/634583.jpg" alt="Wings of Fire"></a>
+                <h5>Wings of Fire</h5>
                 <p>From humble beginnings to becoming India's Missile Man.</p>
-
                 <div class="price">
-                    <span class="new-price">₹249</span>
+                    <span class="new-price">₹299</span>
                     <span class="old-price">₹349</span>
                 </div>
-
-                <a href="cart.html">
-                    <button>Add to Cart</button>
-                </a>
+                <button class="add-to-cart-btn" data-id="8" data-title="Wings of Fire" data-price="249" data-image="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1588286863i/634583.jpg">Add to Cart</button>
             </div>
 
             <div class="book-card">
                 <span class="discount-badge">27% OFF</span>
-                <img src="https://tse4.mm.bing.net/th/id/OIP.6mrUHSdUq7f7MFBXvVFsxgHaLJ?rs=1&pid=ImgDetMain&o=7&rm=3">
-
+                <a href="stevejobs.html"><img src="https://tse4.mm.bing.net/th/id/OIP.6mrUHSdUq7f7MFBXvVFsxgHaLJ?rs=1&pid=ImgDetMain&o=7&rm=3"></a>
                 <h5>Steve Jobs</h5>
-
                 <p>The genius who revolutionized technology and modern life.</p>
                 <div class="price">
                     <span class="new-price">₹229</span>
                     <span class="old-price">₹339</span>
                 </div>
-
-                <a href="cart.html">
-                    <button>Add to Cart</button>
-                </a>
+                <button class="add-to-cart-btn" data-id="9" data-title="Steve Jobs" data-price="229" data-image="https://tse4.mm.bing.net/th/id/OIP.6mrUHSdUq7f7MFBXvVFsxgHaLJ?rs=1&pid=ImgDetMain&o=7&rm=3">Add to Cart</button>
             </div>
 
             <div class="book-card">
                 <span class="discount-badge">10% OFF</span>
-                <img src="https://cdn2.penguin.com.au/covers/original/9780241334140.jpg">
-
+                <a href="becoming.html"><img src="https://cdn2.penguin.com.au/covers/original/9780241334140.jpg"></a>
                 <h5>Becoming</h5>
-
                 <p>A heartfelt journey of ambition, resilience, and self-discovery..</p>
                 <div class="price">
                     <span class="new-price">₹355</span>
                     <span class="old-price">₹499</span>
                 </div>
-
-                <a href="cart.html">
-                    <button>Add to Cart</button>
-                </a>
+                <button class="add-to-cart-btn" data-id="10" data-title="Becoming" data-price="355" data-image="https://cdn2.penguin.com.au/covers/original/9780241334140.jpg">Add to Cart</button>
             </div>
 
             <div class="book-card">
                 <span class="discount-badge">21% OFF</span>
                 <a href="atomic.html"><img src="https://booklounge.lk/wp-content/uploads/2025/03/81F90H7hnML._SL1500_-768x1176.jpg"></a>
-
                 <h5>Atomic Habits</h5>
-
                 <p>Small habits create remarkable improvements and lasting personal growth..</p>
                 <div class="price">
-                    <span class="new-price">₹242</span>
+                    <span class="new-price">₹499</span>
                     <span class="old-price">₹321</span>
                 </div>
-
-                <a href="cart.html">
-                    <button>Add to Cart</button>
-                </a>
+                <button class="add-to-cart-btn" data-id="11" data-title="Atomic Habits" data-price="242" data-image="https://booklounge.lk/wp-content/uploads/2025/03/81F90H7hnML._SL1500_-768x1176.jpg">Add to Cart</button>
             </div>
 
             <div class="book-card">
                 <span class="discount-badge">44% OFF</span>
-                <img src="https://th.bing.com/th/id/R.b8cc58c62e0f537fb9cb3d85903d6dc5?rik=ZnOojG548TJEHA&riu=http%3a%2f%2fthebookshopccs.com%2fcdn%2fshop%2fproducts%2f9_87cb332a-ec36-4874-a956-7881844ed79e.png%3fv%3d1677716830%26width%3d2048&ehk=%2bQKgK3F2BkJQVWZ%2fpkxCe8lTJ5d73fvyW4iyTbW1odk%3d&risl=&pid=ImgRaw&r=0">
-
-                <h5>The Power of Now</h5>
-
+                <a href="powerofnow.html"><img src="https://m.media-amazon.com/images/I/61Ij8nLooNL._SL1500_.jpg"></a>
+                <h5>Power Of Now</h5>
                 <p>Discover peace by embracing the magic of the present.</p>
                 <div class="price">
                     <span class="new-price">₹345</span>
                     <span class="old-price">₹599</span>
                 </div>
-
-               <a href="cart.html">
-                    <button>Add to Cart</button>
-                </a>
+                <button class="add-to-cart-btn" data-id="12" data-title="The Power of Now" data-price="345" data-image="https://th.bing.com/th/id/R.b8cc58c62e0f537fb9cb3d85903d6dc5?rik=ZnOojG548TJEHA&riu=http%3a%2f%2fthebookshopccs.com%2fcdn%2fshop%2fproducts%2f9_87cb332a-ec36-4874-a956-7881844ed79e.png%3fv%3d1677716830%26width%3d2048&ehk=%2bQKgK3F2BkJQVWZ%2fpkxCe8lTJ5d73fvyW4iyTbW1odk%3d&risl=&pid=ImgRaw&r=0">Add to Cart</button>
             </div>
 
             <div class="book-card">
                 <span class="discount-badge">33% OFF</span>
-                <img src="https://www.mystore.in/s/62ea2c599d1398fa16dbae0a/g/6931bed0dedd2ab90b2dd67e/think-grow-rich.jpg">
-
+                <a href="thinkandgrowrich.html"><img src="https://www.mystore.in/s/62ea2c599d1398fa16dbae0a/g/6931bed0dedd2ab90b2dd67e/think-grow-rich.jpg"></a>
                 <h5>Think and Grow Rich</h5>
-
                 <p>Unlock the mindset behind extraordinary success and wealth.</p>
                 <div class="price">
                     <span class="new-price">₹289</span>
                     <span class="old-price">₹459</span>
                 </div>
-
-               <a href="cart.html">
-                    <button>Add to Cart</button>
-                </a>
+                <button class="add-to-cart-btn" data-id="13" data-title="Think and Grow Rich" data-price="289" data-image="https://www.mystore.in/s/62ea2c599d1398fa16dbae0a/g/6931bed0dedd2ab90b2dd67e/think-grow-rich.jpg">Add to Cart</button>
             </div>
 
             <div class="book-card">
                 <span class="discount-badge">40% OFF</span>
-                <img src="https://tse1.mm.bing.net/th/id/OIP.OcLzDeOoJPqhrmgnHqoIlgHaL5?rs=1&pid=ImgDetMain&o=7&rm=3">
-
+                <a href="howtowinfriends.html"><img src="https://tse1.mm.bing.net/th/id/OIP.OcLzDeOoJPqhrmgnHqoIlgHaL5?rs=1&pid=ImgDetMain&o=7&rm=3"></a>
                 <h5>How to Win Friends and Influence People</h5>
-
                 <p>Build relationships through empathy, communication, and genuine respect.</p>
                 <div class="price">
                     <span class="new-price">₹277</span>
                     <span class="old-price">₹499</span>
                 </div>
-
-                <a href="cart.html">
-                    <button>Add to Cart</button>
-                </a>
+                <button class="add-to-cart-btn" data-id="14" data-title="How to Win Friends and Influence People" data-price="277" data-image="https://tse1.mm.bing.net/th/id/OIP.OcLzDeOoJPqhrmgnHqoIlgHaL5?rs=1&pid=ImgDetMain&o=7&rm=3">Add to Cart</button>
             </div>
 
             <div class="book-card">
                 <span class="discount-badge">15% OFF</span>
-                <img src="https://m.media-amazon.com/images/I/71bv3XdE90L._SY342_.jpg">
-
+                <a href="7habits.html"><img src="https://m.media-amazon.com/images/I/71bv3XdE90L._SY342_.jpg"></a>
                 <h5>The 7 Habits of Highly Effective People</h5>
-
                 <p>Timeless principles for effectiveness, leadership, and personal development.</p>
                 <div class="price">
                     <span class="new-price">₹239</span>
                     <span class="old-price">₹379</span>
                 </div>
-
-                <a href="cart.html">
-                    <button>Add to Cart</button>
-                </a>
+                <button class="add-to-cart-btn" data-id="15" data-title="The 7 Habits of Highly Effective People" data-price="239" data-image="https://m.media-amazon.com/images/I/71bv3XdE90L._SY342_.jpg">Add to Cart</button>
             </div>
 
              <div class="book-card">
                 <span class="discount-badge">35% OFF</span>
-                <img src="https://labora.co/wp-content/uploads/2018/11/AC5E5596-0FED-4DF8-BA59-B1BCB1DF6D11Img100-227x303.jpg">
-
+                <a href="leanstartup.html"><img src="https://labora.co/wp-content/uploads/2018/11/AC5E5596-0FED-4DF8-BA59-B1BCB1DF6D11Img100-227x303.jpg"></a>
                 <h5>The Lean Startup</h5>
-
                 <p>Learn how successful startups grow with less risk.</p>
                 <div class="price">
                     <span class="new-price">₹349</span>
                     <span class="old-price">₹499</span>
                 </div>
-
-                <a href="cart.html">
-                    <button>Add to Cart</button>
-                </a>
+                <button class="add-to-cart-btn" data-id="16" data-title="The Lean Startup" data-price="349" data-image="https://labora.co/wp-content/uploads/2018/11/AC5E5596-0FED-4DF8-BA59-B1BCB1DF6D11Img100-227x303.jpg">Add to Cart</button>
             </div>
 
              <div class="book-card">
                 <span class="discount-badge">40% OFF</span>
-                <img src="https://m.media-amazon.com/images/I/51zGCdRQXOL._SL1200_.jpg">
-
+                <a href="zerotoone.html"><img src="https://m.media-amazon.com/images/I/51zGCdRQXOL._SL1200_.jpg"></a>
                 <h5>Zero To One</h5>
-
                 <p>Discover how groundbreaking ideas create billion-dollar companies.</p>
                 <div class="price">
                     <span class="new-price">₹449</span>
                     <span class="old-price">₹699</span>
                 </div>
-
-                <a href="cart.html">
-                    <button>Add to Cart</button>
-                </a>
+                <button class="add-to-cart-btn" data-id="17" data-title="Zero To One" data-price="449" data-image="https://m.media-amazon.com/images/I/51zGCdRQXOL._SL1200_.jpg">Add to Cart</button>
             </div>
 
              <div class="book-card">
                 <span class="discount-badge">29% OFF</span>
-                <img src="https://m.media-amazon.com/images/I/71LhjimPd8L._SL1500_.jpg">
-
+                <a href="goodtogreat.html"><img src="https://m.media-amazon.com/images/I/71LhjimPd8L._SL1500_.jpg"></a>
                 <h5>Good to Great</h5>
-
                 <p>Why some companies thrive while others remain ordinary.</p>
                 <div class="price">
                     <span class="new-price">₹245</span>
                     <span class="old-price">₹398</span>
                 </div>
-
-                <a href="cart.html">
-                    <button>Add to Cart</button>
-                </a>
+                <button class="add-to-cart-btn" data-id="18" data-title="Good to Great" data-price="245" data-image="https://m.media-amazon.com/images/I/71LhjimPd8L._SL1500_.jpg">Add to Cart</button>
             </div>
 
              <div class="book-card">
                 <span class="discount-badge">25% OFF</span>
-                <img src="https://kinsta.com/wp-content/uploads/2021/10/rich-dad-poor-dad-book.jpg">
-
+                <a href="richdad.html"><img src="https://kinsta.com/wp-content/uploads/2021/10/rich-dad-poor-dad-book.jpg"></a>
                 <h5>Rich Dad Poor Dad</h5>
-
                 <p>Change the way you think about money forever.</p>
                 <div class="price">
                     <span class="new-price">₹449</span>
                     <span class="old-price">₹699</span>
                 </div>
-
-                <a href="cart.html">
-                    <button>Add to Cart</button>
-                </a>
+                <button class="add-to-cart-btn" data-id="19" data-title="Rich Dad Poor Dad" data-price="449" data-image="https://kinsta.com/wp-content/uploads/2021/10/rich-dad-poor-dad-book.jpg">Add to Cart</button>
             </div>
 
              <div class="book-card">
                 <span class="discount-badge">50% OFF</span>
-                <img src="https://5.imimg.com/data5/SELLER/Default/2025/11/558335085/CJ/ZN/MY/255255435/the-intelligent-investor-business-finance-book-500x500.jpg">
-
+                <a href="investor.html"><img src="https://5.imimg.com/data5/SELLER/Default/2025/11/558335085/CJ/ZN/MY/255255435/the-intelligent-investor-business-finance-book-500x500.jpg"></a>
                 <h5>The Intelligent Investor</h5>
-
                 <p>The investing guide trusted by millionaires for decades.</p>
                 <div class="price">
                     <span class="new-price">₹549</span>
                     <span class="old-price">₹699</span>
                 </div>
-
-                <a href="cart.html">
-                    <button>Add to Cart</button>
-                </a>
-
+                <button class="add-to-cart-btn" data-id="20" data-title="The Intelligent Investor" data-price="549" data-image="https://5.imimg.com/data5/SELLER/Default/2025/11/558335085/CJ/ZN/MY/255255435/the-intelligent-investor-business-finance-book-500x500.jpg">Add to Cart</button>
+            </div>
         </section>
 
         <section id="Review">
@@ -781,9 +671,7 @@
                 <p>“Master the skills needed to grow, manage, and lead with confidence!”</p>
             </div>
 
-
         </section>
-
 
     </main>
      
@@ -837,6 +725,47 @@
     <p>© 2026 BookHive. Built with ❤️ for book lovers in India.</p>
   </div>
 </footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const buttons = document.querySelectorAll('.add-to-cart-btn');
+        
+        buttons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                // Fetch details from the button attributes
+                const id = button.getAttribute('data-id');
+                const title = button.getAttribute('data-title');
+                const price = parseInt(button.getAttribute('data-price'));
+                const image = button.getAttribute('data-image');
+                
+                // Get existing cart items or setup an empty array
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                
+                // Check if book is already in the cart
+                const existingProductIndex = cart.findIndex(item => item.id === id);
+                
+                if (existingProductIndex > -1) {
+                    cart[existingProductIndex].quantity += 1;
+                } else {
+                    cart.push({ id, title, price, image, quantity: 1 });
+                }
+                
+                // Save updated cart back to localStorage
+                localStorage.setItem('cart', JSON.stringify(cart));
+                
+                // Visual feedback for user
+                const originalText = button.textContent;
+                button.textContent = "Added! ✓";
+                button.style.backgroundColor = "green";
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.style.backgroundColor = "#6f4e37";
+                }, 1500);
+            });
+        });
+    });
+</script>
 
 </body>
 </html>
